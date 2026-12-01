@@ -606,7 +606,7 @@ def load_and_preprocess(file):
 st.sidebar.title("🩺 Stroke Analytics")
 st.sidebar.caption("Healthcare dataset exploration")
 upload = st.sidebar.file_uploader("Upload CSV dataset", type=["csv"])
-source = upload if upload is not None else "data/healthcare-dataset-stroke-data.csv"
+source = upload if upload is not None else "healthcare-dataset-stroke-data.csv"
 
 try:
     raw_df, clean_df, encoded_df = load_and_preprocess(source)

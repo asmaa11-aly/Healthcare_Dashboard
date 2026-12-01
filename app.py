@@ -1,3 +1,387 @@
+import streamlit as st
+import pandas as pd
+import numpy as np
+import plotly.express as px
+import plotly.graph_objects as go
+
+st.set_page_config(page_title="Stroke Data Analytics", page_icon="🩺", layout="wide")
+
+
+st.markdown("""
+<style>
+/* ================================
+   GLOBAL DARK THEME
+================================ */
+.stApp,
+[data-testid="stAppViewContainer"] {
+    background-color: #0B1120 !important;
+    color: #F8FAFC !important;
+}
+
+header[data-testid="stHeader"] {
+    background-color: #0B1120 !important;
+}
+
+.block-container {
+    padding: 2rem 2.5rem !important;
+    max-width: 1500px;
+}
+
+h1, h2, h3, h4,
+.stMarkdown, .stMarkdown p, .stMarkdown li,
+[data-testid="stCaptionContainer"] {
+    color: #E2E8F0 !important;
+}
+
+/* ================================
+   SIDEBAR
+================================ */
+[data-testid="stSidebar"] {
+    background-color: #111C2E !important;
+    border-right: 1px solid #334B68 !important;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] * {
+    color: #F1F5F9 !important;
+}
+
+/* ================================
+   METRIC CARDS
+================================ */
+[data-testid="stMetric"] {
+    background: linear-gradient(145deg, #17263D, #1C304B) !important;
+    border: 1px solid #334B68 !important;
+    border-radius: 16px !important;
+    padding: 22px !important;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.20);
+}
+
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] * {
+    color: #CBD5E1 !important;
+}
+
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] * {
+    color: #22D3EE !important;
+}
+
+/* ================================
+   INFO / ALERT BOX
+   Light blue background + dark text
+================================ */
+[data-testid="stAlert"],
+[data-testid="stAlert"] > div,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] {
+    background-color: #DBEAFE !important;
+    border-color: #60A5FA !important;
+    border-radius: 12px !important;
+}
+
+[data-testid="stAlert"] *,
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] * {
+    color: #172033 !important;
+    -webkit-text-fill-color: #172033 !important;
+    opacity: 1 !important;
+}
+
+/* ================================
+   FILE UPLOADER
+================================ */
+[data-testid="stFileUploader"] {
+    background: #17263D !important;
+    border: 1px dashed #22D3EE !important;
+    border-radius: 14px !important;
+    padding: 12px !important;
+}
+
+[data-testid="stFileUploaderDropzone"] {
+    background: #1E3048 !important;
+    border: 1px dashed #52718F !important;
+}
+
+[data-testid="stFileUploaderDropzone"] * {
+    color: #FFFFFF !important;
+}
+
+[data-testid="stFileUploader"] button {
+    background: #0891B2 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 8px !important;
+}
+
+/* ================================
+   SELECTBOXES
+   Light background + dark selected text
+================================ */
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {
+    background-color: #F8FAFC !important;
+    border: 1px solid #94A3B8 !important;
+    border-radius: 10px !important;
+    min-height: 42px !important;
+    box-shadow: none !important;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] *,
+[data-testid="stSelectbox"] [role="combobox"],
+[data-testid="stSelectbox"] [role="combobox"] * {
+    color: #172033 !important;
+    -webkit-text-fill-color: #172033 !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] svg {
+    color: #2563EB !important;
+    fill: #2563EB !important;
+}
+
+/* Dropdown options */
+[data-baseweb="popover"],
+[data-baseweb="popover"] [role="listbox"],
+[data-baseweb="menu"] {
+    background-color: #F8FAFC !important;
+}
+
+[data-baseweb="popover"] [role="option"],
+[data-baseweb="popover"] [role="option"] * {
+    background-color: transparent !important;
+    color: #172033 !important;
+    -webkit-text-fill-color: #172033 !important;
+    opacity: 1 !important;
+}
+
+[data-baseweb="popover"] [role="option"]:hover {
+    background-color: #DBEAFE !important;
+}
+
+/* ================================
+   NAVIGATION TABS
+   Dark bar, white text, blue active tab
+================================ */
+[data-testid="stTabs"] [role="tablist"] {
+    background-color: #17263D !important;
+    border-radius: 12px !important;
+    padding: 7px !important;
+    gap: 8px !important;
+}
+
+[data-testid="stTabs"] [role="tab"] {
+    background-color: transparent !important;
+    color: #F8FAFC !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    padding: 10px 16px !important;
+}
+
+[data-testid="stTabs"] [role="tab"] *,
+[data-testid="stTabs"] [role="tab"] p {
+    color: #F8FAFC !important;
+    -webkit-text-fill-color: #F8FAFC !important;
+}
+
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {
+    background-color: #2563EB !important;
+    border-radius: 8px !important;
+}
+
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] *,
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] p {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+[data-testid="stTabs"] [role="tab"]:hover {
+    background-color: #1E3A5F !important;
+}
+
+/* ================================
+   DATA TABLES
+================================ */
+[data-testid="stTable"] {
+    background: #17263D !important;
+    border: 1px solid #334B68 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+
+[data-testid="stTable"] table {
+    background: #17263D !important;
+    color: #E2E8F0 !important;
+    border-collapse: collapse !important;
+}
+
+[data-testid="stTable"] th {
+    background: #243A55 !important;
+    color: #22D3EE !important;
+    font-weight: 700 !important;
+    padding: 13px !important;
+    border-bottom: 1px solid #405875 !important;
+}
+
+[data-testid="stTable"] td {
+    background: #17263D !important;
+    color: #FFFFFF !important;
+    padding: 11px !important;
+    border-bottom: 1px solid #334B68 !important;
+}
+
+[data-testid="stDataFrame"] {
+    border: 1px solid #334B68 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+.stButton > button,
+.stDownloadButton > button {
+    background: #0891B2 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #22D3EE !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    padding: 8px 18px !important;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    background: #22D3EE !important;
+    color: #0B1120 !important;
+    border-color: #22D3EE !important;
+}
+
+/* Labels remain light on the dark page/sidebar */
+[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] *,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] label * {
+    color: #F1F5F9 !important;
+    -webkit-text-fill-color: #F1F5F9 !important;
+}
+
+/* Dividers and scrollbar */
+hr {
+    border-color: #334B68 !important;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0B1120;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334B68;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #22D3EE;
+}
+</style>
+""", unsafe_allow_html=True)
+
+
+# =================================
+# 11. PLOTLY CHART THEME
+# =================================
+
+def style_chart(fig):
+
+    fig.update_layout(
+        template="plotly_dark",
+
+        paper_bgcolor="#0B1120",
+        plot_bgcolor="#111C2E",
+
+        font=dict(
+            family="Arial",
+            color="#F1F5F9",
+            size=13
+        ),
+
+        title_font=dict(
+            color="#F8FAFC",
+            size=19
+        ),
+
+        legend=dict(
+            font=dict(color="#CBD5E1"),
+            bgcolor="rgba(17,28,46,0.7)"
+        ),
+
+        margin=dict(
+            t=55,
+            b=40,
+            l=40,
+            r=30
+        ),
+
+        hoverlabel=dict(
+            bgcolor="#17263D",
+            font_color="#F8FAFC",
+            bordercolor="#22D3EE"
+        )
+    )
+
+    fig.update_xaxes(
+        gridcolor="#26364D",
+        zerolinecolor="#334B68",
+        tickfont=dict(color="#CBD5E1"),
+        title_font=dict(color="#E2E8F0")
+    )
+
+    fig.update_yaxes(
+        gridcolor="#26364D",
+        zerolinecolor="#334B68",
+        tickfont=dict(color="#CBD5E1"),
+        title_font=dict(color="#E2E8F0")
+    )
+
+    return fig
+
+@st.cache_data
+def load_and_preprocess(file):
+    raw = pd.read_csv(file)
+    data = raw.copy()
+    # Match the preprocessing steps in the supplied notebook.
+    data = data[data["gender"] != "Other"].copy()
+    data["bmi"] = data["bmi"].fillna(data["bmi"].median())
+    data = data.drop_duplicates()
+    data = data.drop(columns=["id"], errors="ignore")
+    data = data.reset_index(drop=True)
+    cleaned_readable = data.copy()
+    cat_cols = [c for c in ["gender", "work_type", "smoking_status", "ever_married", "Residence_type"] if c in data.columns]
+    encoded = pd.get_dummies(data, columns=cat_cols, drop_first=True, dtype=int)
+    return raw, cleaned_readable, encoded
+
+st.sidebar.title("🩺 Stroke Analytics")
+st.sidebar.caption("Healthcare dataset exploration")
+upload = st.sidebar.file_uploader("Upload CSV dataset", type=["csv"])
+source = upload if upload is not None else "healthcare-dataset-stroke-data.csv"
+
+try:
+    raw_df, clean_df, encoded_df = load_and_preprocess(source)
+except Exception as e:
+    st.error(f"Could not load the dataset: {e}")
+    st.stop()
+
+st.title("Healthcare Data Analytics Dashboard")
+st.caption("Exploring the Stroke Prediction dataset after the preprocessing steps documented in the notebook.")
+
+# Sidebar filters affect visual exploration only; the underlying data is not modified.
 st.sidebar.subheader("Explore the data")
 stroke_filter = st.sidebar.selectbox("Stroke status", ["All records", "Stroke", "No stroke"])
 view_df = clean_df.copy()

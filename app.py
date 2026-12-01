@@ -119,57 +119,41 @@ h1, h2, h3, h4,
 }
 
 
-/* ================================
-   SELECTBOXES - BLUE & WHITE THEME
-================================ */
 
-/* Main select box */
+/* LIGHT SELECTBOXES */
+
 [data-testid="stSelectbox"] [data-baseweb="select"] > div {
-    background-color: #1D4ED8 !important;
-    background: #1D4ED8 !important;
-    border: 1px solid #38BDF8 !important;
+    background: #F8FAFC !important;
+    background-color: #F8FAFC !important;
+    border: 1px solid #93C5FD !important;
     border-radius: 10px !important;
     box-shadow: none !important;
 }
 
-/* Selected text and placeholder */
-[data-testid="stSelectbox"] [role="combobox"],
-[data-testid="stSelectbox"] [role="combobox"] *,
-[data-testid="stSelectbox"] [class*="singleValue"],
+[data-testid="stSelectbox"] [data-baseweb="select"] * {
+    color: #172033 !important;
+    -webkit-text-fill-color: #172033 !important;
+}
+
 [data-testid="stSelectbox"] input {
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    opacity: 1 !important;
+    color: #172033 !important;
+    -webkit-text-fill-color: #172033 !important;
 }
 
-/* Dropdown arrow */
-[data-testid="stSelectbox"] svg {
-    color: #FFFFFF !important;
-    fill: #FFFFFF !important;
-}
-
-/* Dropdown background */
 [data-baseweb="popover"],
-[data-baseweb="popover"] ul,
-[data-baseweb="popover"] [role="listbox"] {
-    background-color: #111C2E !important;
+[data-baseweb="popover"] ul {
+    background: #F8FAFC !important;
 }
 
-/* Dropdown options */
-[data-baseweb="popover"] [role="option"],
-[data-baseweb="popover"] [role="option"] * {
-    background-color: #111C2E !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    opacity: 1 !important;
+[data-baseweb="popover"] [role="option"] {
+    background: #F8FAFC !important;
+    color: #172033 !important;
 }
 
-/* Hover and selected option */
-[data-baseweb="popover"] [role="option"]:hover,
-[data-baseweb="popover"] [aria-selected="true"] {
-    background-color: #2563EB !important;
-    color: #FFFFFF !important;
+[data-baseweb="popover"] [role="option"]:hover {
+    background: #DBEAFE !important;
 }
+
 
 
 /* ================================

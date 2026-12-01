@@ -120,41 +120,57 @@ h1, h2, h3, h4,
 
 
 
-/* LIGHT SELECTBOXES */
 
-[data-testid="stSelectbox"] [data-baseweb="select"] > div {
-    background: #F8FAFC !important;
-    background-color: #F8FAFC !important;
+/* ===== FORCE LIGHT SELECTBOX THEME ===== */
+
+/* Main select field */
+[data-baseweb="select"] > div,
+[data-baseweb="select"] > div > div {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
     border: 1px solid #93C5FD !important;
-    border-radius: 10px !important;
-    box-shadow: none !important;
+    border-radius: 9px !important;
 }
 
-[data-testid="stSelectbox"] [data-baseweb="select"] * {
-    color: #172033 !important;
-    -webkit-text-fill-color: #172033 !important;
+/* All text inside select */
+[data-baseweb="select"],
+[data-baseweb="select"] *,
+[data-baseweb="select"] input {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+    opacity: 1 !important;
 }
 
-[data-testid="stSelectbox"] input {
-    color: #172033 !important;
-    -webkit-text-fill-color: #172033 !important;
-}
-
+/* Dropdown menu */
 [data-baseweb="popover"],
-[data-baseweb="popover"] ul {
-    background: #F8FAFC !important;
+[data-baseweb="popover"] > div,
+[data-baseweb="popover"] ul,
+[data-baseweb="menu"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
 }
 
-[data-baseweb="popover"] [role="option"] {
-    background: #F8FAFC !important;
-    color: #172033 !important;
+/* Dropdown options */
+[data-baseweb="popover"] li,
+[data-baseweb="popover"] [role="option"],
+[data-baseweb="popover"] [role="option"] * {
+    background-color: #FFFFFF !important;
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
 }
 
+/* Hover */
+[data-baseweb="popover"] li:hover,
 [data-baseweb="popover"] [role="option"]:hover {
     background: #DBEAFE !important;
+    color: #111827 !important;
 }
 
-
+/* Arrow */
+[data-baseweb="select"] svg {
+    color: #2563EB !important;
+    fill: #2563EB !important;
+}
 
 /* ================================
    NAVIGATION TABS
@@ -335,24 +351,20 @@ hr {
 
 
 def light_table(df):
-    return (
-        df.style
-        .set_properties(**{
-            "background-color": "#F8FAFC",
-            "color": "#172033",
-            "border-color": "#CBD5E1"
-        })
-        .set_table_styles([
-            {
-                "selector": "th",
-                "props": [
-                    ("background-color", "#DBEAFE"),
-                    ("color", "#172033"),
-                    ("font-weight", "bold")
-                ]
-            }
-        ])
-    )
+    return df.style.set_properties(**{
+        "background-color": "#FFFFFF",
+        "color": "#111827",
+        "border-color": "#CBD5E1"
+    }).set_table_styles([
+        {
+            "selector": "th",
+            "props": [
+                ("background-color", "#DBEAFE"),
+                ("color", "#111827"),
+                ("font-weight", "bold")
+            ]
+        }
+    ])
 
 # =================================
 # 11. PLOTLY CHART THEME

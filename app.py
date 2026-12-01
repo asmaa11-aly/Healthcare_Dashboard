@@ -118,49 +118,59 @@ h1, h2, h3, h4,
     border-radius: 8px !important;
 }
 
+
 /* ================================
-   SELECTBOXES
-   Light background + dark selected text
+   SELECTBOXES - BLUE & WHITE THEME
 ================================ */
+
+/* Main select box */
 [data-testid="stSelectbox"] [data-baseweb="select"] > div {
-    background-color: #F8FAFC !important;
-    border: 1px solid #94A3B8 !important;
+    background-color: #1D4ED8 !important;
+    background: #1D4ED8 !important;
+    border: 1px solid #38BDF8 !important;
     border-radius: 10px !important;
-    min-height: 42px !important;
     box-shadow: none !important;
 }
 
-[data-testid="stSelectbox"] [data-baseweb="select"] *,
+/* Selected text and placeholder */
 [data-testid="stSelectbox"] [role="combobox"],
-[data-testid="stSelectbox"] [role="combobox"] * {
-    color: #172033 !important;
-    -webkit-text-fill-color: #172033 !important;
+[data-testid="stSelectbox"] [role="combobox"] *,
+[data-testid="stSelectbox"] [class*="singleValue"],
+[data-testid="stSelectbox"] input {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
     opacity: 1 !important;
 }
 
-[data-testid="stSelectbox"] [data-baseweb="select"] svg {
-    color: #2563EB !important;
-    fill: #2563EB !important;
+/* Dropdown arrow */
+[data-testid="stSelectbox"] svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+}
+
+/* Dropdown background */
+[data-baseweb="popover"],
+[data-baseweb="popover"] ul,
+[data-baseweb="popover"] [role="listbox"] {
+    background-color: #111C2E !important;
 }
 
 /* Dropdown options */
-[data-baseweb="popover"],
-[data-baseweb="popover"] [role="listbox"],
-[data-baseweb="menu"] {
-    background-color: #F8FAFC !important;
-}
-
 [data-baseweb="popover"] [role="option"],
 [data-baseweb="popover"] [role="option"] * {
-    background-color: transparent !important;
-    color: #172033 !important;
-    -webkit-text-fill-color: #172033 !important;
+    background-color: #111C2E !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
     opacity: 1 !important;
 }
 
-[data-baseweb="popover"] [role="option"]:hover {
-    background-color: #DBEAFE !important;
+/* Hover and selected option */
+[data-baseweb="popover"] [role="option"]:hover,
+[data-baseweb="popover"] [aria-selected="true"] {
+    background-color: #2563EB !important;
+    color: #FFFFFF !important;
 }
+
 
 /* ================================
    NAVIGATION TABS

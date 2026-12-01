@@ -290,6 +290,52 @@ hr {
 ::-webkit-scrollbar-thumb:hover {
     background: #22D3EE;
 }
+
+/* ===== FIX ALL SELECTBOXES ===== */
+
+/* Main select field */
+[data-baseweb="select"] > div {
+    background-color: #1D4ED8 !important;
+    border: 1px solid #38BDF8 !important;
+    border-radius: 9px !important;
+}
+
+/* Selected value */
+[data-baseweb="select"] [class*="singleValue"],
+[data-baseweb="select"] [role="combobox"],
+[data-baseweb="select"] [role="combobox"] * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
+}
+
+/* Placeholder */
+[data-baseweb="select"] [class*="placeholder"] {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
+}
+
+/* Dropdown options */
+[data-baseweb="popover"],
+[data-baseweb="popover"] ul {
+    background-color: #111C2E !important;
+}
+
+[data-baseweb="popover"] li,
+[data-baseweb="popover"] [role="option"] {
+    background-color: #111C2E !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Hover option */
+[data-baseweb="popover"] li:hover,
+[data-baseweb="popover"] [role="option"]:hover {
+    background-color: #2563EB !important;
+    color: #FFFFFF !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 

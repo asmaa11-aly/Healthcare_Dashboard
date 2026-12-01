@@ -540,7 +540,7 @@ with tab4:
     st.subheader("Processed dataset")
     st.write("The table below shows the cleaned dataset after missing-value handling, duplicate removal, dropping the ID column, and one-hot encoding.")
     st.caption(f"Showing {len(encoded_df):,} rows and {encoded_df.shape[1]} columns.")
-    st.dataframe(encoded_df, use_container_width=True, height=420)
+    st.dataframe(light_table(encoded_df), use_container_width=True, height=420), use_container_width=True, height=420)
     csv_bytes = encoded_df.to_csv(index=False).encode("utf-8")
     st.download_button("Download processed dataset (CSV)", data=csv_bytes,
                        file_name="stroke_processed_dataset.csv", mime="text/csv")

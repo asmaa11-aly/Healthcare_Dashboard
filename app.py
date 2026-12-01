@@ -334,6 +334,26 @@ hr {
 """, unsafe_allow_html=True)
 
 
+def light_table(df):
+    return (
+        df.style
+        .set_properties(**{
+            "background-color": "#F8FAFC",
+            "color": "#172033",
+            "border-color": "#CBD5E1"
+        })
+        .set_table_styles([
+            {
+                "selector": "th",
+                "props": [
+                    ("background-color", "#DBEAFE"),
+                    ("color", "#172033"),
+                    ("font-weight", "bold")
+                ]
+            }
+        ])
+    )
+
 # =================================
 # 11. PLOTLY CHART THEME
 # =================================

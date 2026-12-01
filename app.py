@@ -525,6 +525,51 @@ hr {
     background: #1E3A5F !important;
 }
 
+/* ===== FINAL FIX FOR STREAMLIT CLOUD ===== */
+
+/* 1. Stroke Status - Light background + Dark text */
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {
+    background-color: #F8FAFC !important;
+    border: 2px solid #3B82F6 !important;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] * {
+    color: #172033 !important;
+    -webkit-text-fill-color: #172033 !important;
+    opacity: 1 !important;
+}
+
+/* Dropdown arrow */
+[data-testid="stSelectbox"] svg {
+    color: #2563EB !important;
+    fill: #2563EB !important;
+}
+
+/* 2. Info Box - Light blue + Dark text */
+[data-testid="stAlert"] {
+    background: #DBEAFE !important;
+    background-color: #DBEAFE !important;
+    border: 1px solid #60A5FA !important;
+    border-radius: 14px !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] div,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] {
+    color: #172033 !important;
+    -webkit-text-fill-color: #172033 !important;
+    opacity: 1 !important;
+}
+
+/* 3. Keep widget labels readable */
+[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] p,
+[data-testid="stSidebar"] label {
+    color: #F1F5F9 !important;
+    -webkit-text-fill-color: #F1F5F9 !important;
+}
+
 
 </style>
 """, unsafe_allow_html=True)

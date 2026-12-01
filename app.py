@@ -478,9 +478,9 @@ with tab1:
         st.markdown("**Dataset snapshot**")
         summary = pd.DataFrame({"Metric": ["Original rows", "Original columns", "Rows after removing 'Other'", "Missing BMI values filled", "Duplicate rows removed", "Encoded columns"],
                                 "Value": [len(raw_df), raw_df.shape[1], len(clean_df), int(raw_df["bmi"].isna().sum()), int(clean_df.duplicated().sum()), encoded_df.shape[1]]})
-        st.dataframe(summary, hide_index=True, use_container_width=True)
+        st.dataframe(light_table(summary), hide_index=True, use_container_width=True)
     st.subheader("Preview of cleaned data")
-    st.dataframe(view_df.head(12), use_container_width=True, hide_index=True)
+    st.dataframe(light_table(view_df.head(12)), use_container_width=True, hide_index=True)
 
 with tab2:
     st.subheader("Feature distributions")
